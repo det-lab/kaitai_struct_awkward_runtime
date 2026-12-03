@@ -1,0 +1,738 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+      
+      
+        <link rel="canonical" href="https://det-lab.github.io/kaitai_struct_awkward_runtime/ramses_amr/">
+      
+      
+        <link rel="prev" href="../development/">
+      
+      
+        <link rel="next" href="../ramses_rt/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
+    
+    
+      
+        <title>RAMSES AMR through the Awkward backend - Kaitai Struct Awkward Runtime</title>
+      
+    
+    
+      <link rel="stylesheet" href="../assets/stylesheets/main.57a0d79d.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+    <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    <body dir="ltr">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#ramses-amr-through-the-awkward-backend" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href=".." title="Kaitai Struct Awkward Runtime" class="md-header__button md-logo" aria-label="Kaitai Struct Awkward Runtime" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Kaitai Struct Awkward Runtime
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              RAMSES AMR through the Awkward backend
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/det-lab/kaitai_struct_awkward_runtime" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    GitHub
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href=".." title="Kaitai Struct Awkward Runtime" class="md-nav__button md-logo" aria-label="Kaitai Struct Awkward Runtime" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    Kaitai Struct Awkward Runtime
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/det-lab/kaitai_struct_awkward_runtime" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    GitHub
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href=".." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Katai struct awkward runtime
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../debug/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Debugging and Developing Awkward-Kaitai
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../development/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Setup a local development environment
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    RAMSES AMR through the Awkward backend
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    RAMSES AMR through the Awkward backend
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#what-works" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What works
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#regeneration" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Regeneration
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#data" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Data
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#performance-python-backend-vs-awkward-backend" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Performance (Python backend vs Awkward backend)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#tests" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Tests
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ramses_rt/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    RAMSES radiative transfer through the Awkward backend
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../reimplementation-plan-0.11/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    0.11 Awkward Target Reimplementation Plan
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../release/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    How to release the packages
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#what-works" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What works
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#regeneration" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Regeneration
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#data" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Data
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#performance-python-backend-vs-awkward-backend" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Performance (Python backend vs Awkward backend)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#tests" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Tests
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+
+
+
+                  
+
+
+  
+    <a href="https://github.com/det-lab/kaitai_struct_awkward_runtime/edit/main/docs/ramses_amr.md" title="Edit this page" class="md-content__button md-icon" rel="edit">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M10 20H6V4h7v5h5v3.1l2-2V8l-6-6H6c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h4zm10.2-7c.1 0 .3.1.4.2l1.3 1.3c.2.2.2.6 0 .8l-1 1-2.1-2.1 1-1c.1-.1.2-.2.4-.2m0 3.9L14.1 23H12v-2.1l6.1-6.1z"/></svg>
+    </a>
+  
+  
+
+
+<h1 id="ramses-amr-through-the-awkward-backend">RAMSES AMR through the Awkward backend</h1>
+<p><code>example_data/schemas/ramses_amr.ksy</code> exercises several Kaitai features that the
+Awkward target must support. With <code>det-lab/kaitai_struct_compiler</code> PR #13 it now
+generates, builds, and <strong>reads correctly</strong> through the Awkward target.</p>
+<h2 id="what-works">What works</h2>
+<p>Loading <code>amr_00088.out00001</code> with the generated shared library produces an
+Awkward array whose values match the simulation's <code>info_00088.txt</code> and yt:</p>
+<ul>
+<li>Header globals are exact: <code>ncpu=16, ndim=3, nlevelmax=8, ngridmax=1000000,
+  nboundary=0, ngrid_current=27740, boxlen=6.0, ordering='hilbert'</code>.</li>
+<li><code>numbl</code> is an 8 x 16 grid (<code>numbl[6][0]=18136</code>, <code>numbl[5][1]=356</code>, ...).</li>
+<li><code>amr_info.level_infos</code> has 8 levels; each <code>cpu_info</code> has 16 entries, with a
+  missing (<code>None</code>) entry for every <code>numbl[level][cpu]==0</code>.</li>
+</ul>
+<p>The codegen fixes that make this work (all in the compiler PR #13):</p>
+<ul>
+<li><strong>Empty switch case -&gt; per-element <code>IndexedOption</code>.</strong> <code>cpu_info</code>
+  (<code>0: empty_type</code> / <code>_: ramses_level_cpu_info</code>) is a per-element option; the
+  empty case is <code>None</code>.</li>
+<li><strong>Single non-empty case + empty -&gt; <code>IndexedOption&lt;Record&gt;</code></strong> (no <code>Union</code>,
+  which Awkward requires to have &gt;= 2 members).</li>
+<li><strong>Switch over primitive types</strong> (<code>u4/u8/f8/f4</code> in <code>vector_values</code> /
+  <code>fortran_record</code>) is a <code>Union</code> of <code>NumpyBuilder</code> members, selected with
+  <code>append_content&lt;N&gt;()</code>.</li>
+<li><strong>Field-unique builder names</strong> and the <code>_raw_</code> prefix for <code>UserTypeFromBytes</code>
+  fields, so the generated C++ compiles.</li>
+</ul>
+<h2 id="regeneration">Regeneration</h2>
+<pre><code class="language-bash"># compiler fork with the awkward target (det-lab/kaitai_struct_compiler, PR #13)
+java -cp &quot;$(cat &lt;classpath&gt;)&quot; io.kaitai.struct.JavaMain -t awkward \
+  --outdir test_artifacts example_data/schemas/ramses_amr.ksy
+</code></pre>
+<h2 id="data">Data</h2>
+<p><code>example_data/data/amr_00088_truncated_50kb.dat</code> is a committed, small copy of
+<code>amr_00088.out00001</code> (the first ~50 KB): full header + levels 0-3 data, with
+<code>numbl</code> rows 4-7 zeroed so the upper levels parse as empty. It is used by
+<code>tests/test_ramses_amr.py</code> so the test runs without downloading data.</p>
+<p>The full data file (<code>amr_00088.out00001</code>, ~4.3 MB) is not committed; it is
+downloaded at test time from the yt data site. Dataset:
+<code>ramses_rt_00088</code> (<code>https://yt-project.org/data/ramses_rt_00088.tar.gz</code>).</p>
+<h2 id="performance-python-backend-vs-awkward-backend">Performance (Python backend vs Awkward backend)</h2>
+<p>Parsing real RAMSES AMR files (each measurement in a fresh process, <code>peak_rss</code>
+from <code>resource.ru_maxrss</code>). Both produce an equivalent structure. Full detail
+in the PR comment on <code>det-lab/kaitai_struct_awkward_runtime</code> #70.</p>
+<table>
+<thead>
+<tr>
+<th>File(s)</th>
+<th>Python time</th>
+<th>Awkward time</th>
+<th>Python RSS</th>
+<th>Awkward RSS</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>amr_00088.out00001</code> (4.3 MB)</td>
+<td>~197 ms</td>
+<td>~567 ms</td>
+<td>~47 MB</td>
+<td>~66.5 MB</td>
+</tr>
+<tr>
+<td><code>amr_00088.out00004</code> (4.4 MB)</td>
+<td>~456 ms</td>
+<td>~680 ms</td>
+<td>~48 MB</td>
+<td>~67 MB</td>
+</tr>
+<tr>
+<td>all 16 AMR files (69.6 MB)</td>
+<td>~4,329 ms</td>
+<td>~9,956 ms</td>
+<td>~627 MB</td>
+<td>~257 MB</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>Single-file: the Awkward backend is ~2.9x slower and ~1.4x higher RSS. The
+  extra cost is in the C++ <code>fill</code> (~543 ms; <code>ak.from_buffers</code> is only ~11 ms)
+  building the typed nested layout (per-element options/unions/list boundaries).</li>
+<li>Whole set: the Awkward backend is ~2.3x slower but ~2.4x <strong>lower</strong> RSS
+  (257 MB vs 627 MB) because an <code>ak.Array</code> stores compact typed buffers, whereas
+  the Python backend builds a Python object graph.</li>
+<li>The dataset also has much larger per-CPU files. <code>ramses_rt.ksy</code> now covers the
+  radiative-transfer <code>rt_00088.outNNNNN</code> (~35-37 MB each) — see
+  <code>docs/ramses_rt.md</code>. <code>hydro_00088.outNNNNN</code> (~18.5 MB each) still needs a
+  <code>ramses_hydro</code> schema; those would be the most interesting stress test.</li>
+</ul>
+<h2 id="tests">Tests</h2>
+<p><code>tests/test_ramses_amr.py</code> validates the structure of the committed
+<code>amr_00088_truncated_50kb.dat</code> sample against the simulation info:</p>
+<ul>
+<li>Header globals exact (<code>ncpu=16, ndim=3, nlevelmax=8, ngridmax=1000000,
+  ngrid_current=27740, boxlen=6.0</code>).</li>
+<li><code>numbl</code> is a <code>[8, 16]</code> grid with exact values (upper rows zeroed in the
+  truncated copy).</li>
+<li>For every level, the set of populated <code>cpu_info</code> entries equals the set of
+  cpus with <code>numbl[level][cpu] &gt; 0</code>.</li>
+<li>For every populated cpu, <code>pos_x</code>/<code>pos_y</code>/<code>pos_z</code> each have length
+  <code>== numbl[level][cpu]</code>.</li>
+</ul>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": ["content.action.edit"], "search": "../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+    
+  </body>
+</html>
